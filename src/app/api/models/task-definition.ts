@@ -10,6 +10,7 @@ import {GroupSet, LearningOutcome, Project, TutorialStream, Unit} from './doubtf
 import {Task} from './doubtfire-model';
 import {OverseerStep} from './overseer/overseer-step';
 import {TaskPrerequisite} from './task-prerequisite';
+import {UnitContentLink} from './unit-content-link';
 
 export interface UploadRequirement {
   key: string;
@@ -49,6 +50,7 @@ export class TaskDefinition extends Entity {
   plagiarismReportUrl: string;
   plagiarismWarnPct: number;
   restrictStatusUpdates: boolean;
+  staffManagedTask: boolean;
   // groupSetId: number;
   groupSet: GroupSet = null;
   hasTaskSheet: boolean;
@@ -72,6 +74,8 @@ export class TaskDefinition extends Entity {
   useResourcesForJplagBaseCode: boolean;
   lockAssessmentsToTutorialStream: boolean;
   discussionPromptsCount: number;
+  contentLink?: UnitContentLink;
+  taskResourceLink?: UnitContentLink;
   overseerResourceFiles: string[] = [];
 
   gradeDueDates: TaskDefinitionGradeDueDate[] = [];
@@ -162,9 +166,6 @@ export class TaskDefinition extends Entity {
         id: this.id,
       })
       .subscribe({
-        next: (taskDefinition) => {
-          console.log(taskDefinition.name);
-        },
         error: (message) => alerts.error(message, 6000),
       });
   }
@@ -248,6 +249,14 @@ export class TaskDefinition extends Entity {
 
   public isGroupTask(): boolean {
     return this.groupSet !== null && this.groupSet !== undefined;
+  }
+
+  public get hasContentLink(): boolean {
+    return !!this.contentLink?.unitContentSiteId;
+  }
+
+  public get hasTaskResourceLink(): boolean {
+    return !!this.taskResourceLink?.unitContentSiteId;
   }
 
   public getTaskPDFUrl(asAttachment: boolean = false): string {

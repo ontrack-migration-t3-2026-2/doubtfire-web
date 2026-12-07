@@ -10,7 +10,7 @@
     <div class="flex gap-1">
       @if (showUploader && uploadingInfo === null && shownUploadZones.length) {
         <div class="w-full">
-          @for (upload of shownUploadZones; track upload) {
+          @for (upload of shownUploadZones; track upload.name) {
             @if (!singleDropZone && showName) {
               <h5>
                 {{ uploadZones.length === 1 ? '' : $index + 1 + ' - ' }}
@@ -44,7 +44,7 @@
                   }
                 } @else {
                   <span
-                    class="flex !w-full flex-col items-center justify-center text-base !text-red-500"
+                    class="flex w-full! flex-col items-center justify-center text-base text-red-500!"
                   >
                     <mat-icon>block</mat-icon>
                     <span>Invalid file provided</span>
@@ -81,7 +81,7 @@
         <div class="w-full">
           <h5>Upload Summary</h5>
 
-          @for (upload of uploadZones; track upload) {
+          @for (upload of uploadZones; track upload.name) {
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-1">
                 <mat-icon>{{ upload.display.icon }}</mat-icon>
@@ -119,9 +119,9 @@
 
     @if (showUploader && readyToUpload() && isUploading) {
       @if (!uploadingInfo?.complete) {
-        <div class="uploading flex min-h-[300px] w-full flex-col items-center justify-center gap-3">
+        <div class="uploading flex min-h-75 w-full flex-col items-center justify-center gap-3">
           <div class="flex items-center justify-center gap-1">
-            @for (upload of uploadZones; track upload) {
+            @for (upload of uploadZones; track upload.name) {
               <mat-icon>{{ upload.display.icon }}</mat-icon>
             }
             <mat-icon>arrow_right_alt</mat-icon>
@@ -137,7 +137,7 @@
       }
 
       @if (uploadingInfo?.complete) {
-        <div class="complete flex min-h-[300px] flex-col items-center justify-center gap-3">
+        <div class="complete flex min-h-75 flex-col items-center justify-center gap-3">
           <div class="flex w-full items-center justify-center gap-3">
             <mat-icon color="{{ uploadingInfo.success ? 'primary' : 'warn' }}">
               {{ uploadingInfo.success ? 'check_circle' : 'cancel' }}

@@ -1,3 +1,4 @@
+import {HttpClient, HttpErrorResponse, HttpEventType, HttpResponse} from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,8 +9,11 @@ import {
   Output,
   SimpleChanges,
 } from '@angular/core';
-import {UserService} from 'src/app/api/services/user.service';
+import {MatDialog} from '@angular/material/dialog';
+import {Observable} from 'rxjs';
+import {UploadEvent} from 'src/app/common/services/resumable-upload.service';
 import {DoubtfireConstants} from 'src/app/config/constants/doubtfire-constants';
+import {SubmissionRequestDeniedModalComponent} from 'src/app/tasks/modals/submission-request-denied-modal/submission-request-denied-modal.component';
 
 export interface FileData {
   name: string;
@@ -42,7 +46,7 @@ interface UploadingInfo {
 
 export const ACCEPTED_TYPES = {
   document: {
-    extensions: ['pdf', 'ps'],
+    extensions: ['pdf', 'ps', 'docx'],
     // icon: 'picture_as_pdf',
     icon: 'article_outlined',
     name: 'PDF',
@@ -90,10 +94,13 @@ export class FileUploaderComponent implements OnInit, OnChanges {
   @Input() url: string;
   @Input() method = 'POST';
   @Input() payload?: unknown;
+  // Replaces the single POST to url, e.g. to upload in chunks. Receives the chosen files by zone name.
+  @Input() uploader?: (files: Record<string, File>) => Observable<UploadEvent>;
 
   @Input() onBeforeUpload?: () => void;
   @Input() onSuccess?: (response) => void;
   @Input() onFailure?: (response) => void;
+  @Input() onRequestDenied?: (supportId: string) => void;
   @Input() onComplete?: () => void;
   @Input() onClickFailureCancel?: () => void;
 
@@ -122,10 +129,12 @@ export class FileUploaderComponent implements OnInit, OnChanges {
   public shownUploadZones: UploadZone[] = [];
   public uploadZones: UploadZone[] = [];
   public dropSupported: boolean = true;
+  private uploadRequestedAt: Date | null = null;
 
   constructor(
-    private userService: UserService,
+    private httpClient: HttpClient,
     private constants: DoubtfireConstants,
+    private dialog: MatDialog,
   ) {}
 
   private externalName: string = 'OnTrack';
@@ -246,6 +255,8 @@ export class FileUploaderComponent implements OnInit, OnChanges {
       this.onBeforeUpload();
     }
 
+    this.uploadRequestedAt = new Date();
+
     this.uploadingInfo = {
       progress: 5,
       success: null,
@@ -255,7 +266,11 @@ export class FileUploaderComponent implements OnInit, OnChanges {
 
     this.isUploading = true;
 
-    const xhr = new XMLHttpRequest();
+    if (this.uploader) {
+      this.startCustomUpload();
+      return;
+    }
+
     const form = new FormData();
 
     // Append files
@@ -276,52 +291,137 @@ export class FileUploaderComponent implements OnInit, OnChanges {
       }
     }
 
-    xhr.upload.onprogress = (event) => {
-      if (event.total) {
-        this.uploadingInfo.progress = Math.floor((event.loaded / event.total) * 100);
-      }
-    };
-
-    xhr.onreadystatechange = () => {
-      if (xhr.readyState === 4) {
-        setTimeout(() => {
-          this.uploadingInfo.complete = true;
-          let response;
-          try {
-            response = JSON.parse(xhr.responseText);
-          } catch (e) {
-            console.error(e);
-            if (xhr.status === 0) {
-              response = {error: `Could not connect to ${this.externalName} the server`};
-            } else {
-              response = xhr.responseText;
-            }
+    this.httpClient
+      .request(this.method ?? 'POST', this.url, {
+        body: form,
+        observe: 'events',
+        reportProgress: true,
+        responseType: 'text',
+      })
+      .subscribe({
+        next: (event) => {
+          if (event.type === HttpEventType.UploadProgress && event.total) {
+            this.uploadingInfo.progress = Math.floor((event.loaded / event.total) * 100);
+          } else if (event instanceof HttpResponse) {
+            this.handleUploadResponse(event.status, event.body);
           }
-
-          if (xhr.status >= 200 && xhr.status < 300) {
-            this.onSuccess?.(response);
-            this.uploadingInfo.success = true;
-            setTimeout(() => {
-              this.onComplete?.();
-              if (this.resetAfterUpload) {
-                this.resetUploader();
-              }
-            }, 2500);
+        },
+        error: (error: unknown) => {
+          if (error instanceof HttpErrorResponse) {
+            this.handleUploadResponse(error.status, error.error);
           } else {
-            this.onFailure?.(response);
-            this.uploadingInfo.success = false;
-            this.uploadingInfo.error = (response?.error ?? 'Unknown error') as string;
+            // Interceptors may propagate an extracted API error rather than the
+            // original HttpErrorResponse.
+            this.handleUploadResponse(-1, error);
           }
-        }, 2000);
+        },
+      });
+  }
+
+  private startCustomUpload(): void {
+    const files: Record<string, File> = {};
+    for (const zone of this.uploadZones) {
+      if (zone.model?.length) {
+        files[zone.name] = zone.model[0];
       }
-    };
-    const method = this.method ?? 'POST';
-    xhr.open(method, this.url, true);
+    }
 
-    xhr.setRequestHeader('Auth-Token', this.userService.currentUser.authenticationToken);
-    xhr.setRequestHeader('Username', this.userService.currentUser.username);
+    this.uploader(files).subscribe({
+      next: (event) => {
+        if (event.type === 'progress') {
+          this.uploadingInfo.progress = event.progress;
+        } else {
+          this.handleUploadResponse(200, event.body);
+        }
+      },
+      error: (error: unknown) => this.handleUploadResponse(-1, error),
+    });
+  }
 
-    xhr.send(form);
+  private handleUploadResponse(status: number, responseBody: unknown): void {
+    setTimeout(() => {
+      this.uploadingInfo.complete = true;
+      const response = this.parseUploadResponse(status, responseBody);
+      const supportId = this.extractWafSupportId(response);
+
+      if (supportId) {
+        this.uploadingInfo.success = false;
+        this.uploadingInfo.error =
+          'A network security service blocked the upload. Copy the support ID from the dialog and contact your tutor or support team.';
+        if (this.onRequestDenied) {
+          this.onRequestDenied(supportId);
+        } else {
+          this.dialog.open(SubmissionRequestDeniedModalComponent, {
+            autoFocus: false,
+            width: '100%',
+            maxWidth: '640px',
+            data: {
+              requestedAt: this.uploadRequestedAt ?? new Date(),
+              supportId,
+            },
+          });
+        }
+        return;
+      }
+
+      if (status >= 200 && status < 300 && typeof response !== 'string') {
+        this.onSuccess?.(response);
+        this.uploadingInfo.success = true;
+        setTimeout(() => {
+          this.onComplete?.();
+          if (this.resetAfterUpload) {
+            this.resetUploader();
+          }
+        }, 2500);
+      } else {
+        this.onFailure?.(response);
+        this.uploadingInfo.success = false;
+        this.uploadingInfo.error =
+          status >= 200 && status < 300
+            ? 'The server returned an invalid upload response. Please try again.'
+            : this.extractUploadError(response);
+      }
+    }, 2000);
+  }
+
+  private parseUploadResponse(status: number, responseBody: unknown) {
+    if (status === 0) {
+      return {error: `Could not connect to the ${this.externalName} server`};
+    }
+
+    if (typeof responseBody !== 'string') {
+      return responseBody;
+    }
+
+    try {
+      return JSON.parse(responseBody);
+    } catch {
+      return responseBody;
+    }
+  }
+
+  private extractWafSupportId(response: unknown): string | null {
+    if (
+      typeof response !== 'string' ||
+      !/Request Rejected/i.test(response) ||
+      !/requested URL was rejected/i.test(response)
+    ) {
+      return null;
+    }
+
+    return response.match(/Your support ID is\s*([^<\r\n]+)/i)?.[1]?.trim() || null;
+  }
+
+  private extractUploadError(response: unknown): string {
+    if (typeof response === 'string') {
+      return response;
+    }
+
+    if (response && typeof response === 'object' && 'error' in response) {
+      return String(response.error);
+    }
+
+    return 'Unknown error';
   }
 
   // onClickFailureCancelInternal() {

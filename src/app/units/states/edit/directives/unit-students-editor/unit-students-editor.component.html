@@ -23,7 +23,7 @@
       </div>
 
       @for (row of [0, 1, 2, 3, 4, 5, 6, 7]; track row) {
-        <div class="flex h-[72px] items-center gap-6 border-b border-gray-300 px-4">
+        <div class="flex h-18 items-center gap-6 border-b border-gray-300 px-4">
           <ngx-skeleton-loader
             class="w-[10%]"
             [theme]="{width: '100%', height: '12px', 'border-radius': '999px', margin: '0'}"
@@ -104,7 +104,7 @@
 
     <!-- Tutorial Column -->
     <ng-container matColumnDef="tutorial">
-      <th *matHeaderCellDef mat-header-cell>Tutorial</th>
+      <th *matHeaderCellDef mat-header-cell mat-sort-header>Tutorial</th>
       <td *matCellDef="let project" class="pt-2.5" mat-cell>
         <student-tutorial-select [student]="project" [unit]="unit"></student-tutorial-select>
       </td>
@@ -124,7 +124,7 @@
 
     <!-- Goto Column -->
     <ng-container matColumnDef="goto">
-      <th *matHeaderCellDef mat-header-cell mat-sort-header></th>
+      <th *matHeaderCellDef mat-header-cell></th>
       <td *matCellDef="let project" mat-cell>
         <div class="flex flex-row">
           <button mat-icon-button (click)="updateSpecCon(project)">
@@ -153,6 +153,11 @@
             <button mat-button target="_blank" (click)="uploadEnrolments()">
               <mat-icon inline>upload</mat-icon> Batch Enrol
             </button>
+            @if (unit.myRole === 'Convenor' || unit.myRole === 'Admin') {
+              <button mat-button target="_blank" (click)="uploadStaffNotes()">
+                <mat-icon inline>upload</mat-icon> Batch Staff Notes
+              </button>
+            }
             <button mat-button target="_blank" (click)="uploadWithdrawals()">
               <mat-icon inline>upload</mat-icon> Batch Withdraw
             </button>
