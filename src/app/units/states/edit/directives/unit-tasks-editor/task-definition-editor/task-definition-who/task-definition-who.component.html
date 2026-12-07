@@ -1,5 +1,5 @@
 @if (unit.hasGroupwork()) {
-  <mat-form-field appearance="outline" class="flex flex-grow">
+  <mat-form-field appearance="outline" class="flex grow">
     <mat-label>Is this an individual or group task? Select group that submits</mat-label>
     <mat-select required [(value)]="taskDefinition.groupSet">
       @for (gs of unit.groupSets; track gs) {
@@ -24,7 +24,7 @@
     </mat-select>
   </mat-form-field>
 
-  <span class="flex-grow">
+  <span class="grow">
     <strong class="">Related tutorials</strong>
     <ul>
       @for (
@@ -57,8 +57,10 @@
   </span>
 </div>
 
-<div>
-  <mat-slide-toggle [(ngModel)]="taskDefinition.lockAssessmentsToTutorialStream"
-    >Only allow tutors in this tutorial stream to assess this task</mat-slide-toggle
-  >
-</div>
+<f-setting-toggle
+  label="Restrict assessment to this stream"
+  [(checked)]="taskDefinition.lockAssessmentsToTutorialStream"
+>
+  When enabled, only tutors who run a tutorial in the selected tutorial stream can assess this task.
+  Other tutors in the unit will not be able to pick it up.
+</f-setting-toggle>

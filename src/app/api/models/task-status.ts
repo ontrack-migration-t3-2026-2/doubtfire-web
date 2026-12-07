@@ -217,7 +217,7 @@ export class TaskStatus {
   ]);
 
   public static readonly STATUS_LABELS: Map<TaskStatusEnum, string> = new Map([
-    ['ready_for_feedback', 'Awaiting Feedback'],
+    ['ready_for_feedback', 'Ready for Feedback'],
     ['not_started', 'Not Started'],
     ['working_on_it', 'Working On It'],
     ['need_help', 'Need Help'],
@@ -236,7 +236,6 @@ export class TaskStatus {
 
   public static readonly STATUS_NAME_TO_KEY: Map<string, TaskStatusEnum> = new Map([
     ['Ready for Feedback', 'ready_for_feedback'],
-    ['Awaiting Feedback', 'ready_for_feedback'],
     ['Not Started', 'not_started'],
     ['Working On It', 'working_on_it'],
     ['Need Help', 'need_help'],
@@ -509,6 +508,19 @@ export class TaskStatus {
       class: TaskStatus.statusClass(status),
       help: TaskStatus.HELP_DESCRIPTIONS.get(status),
     };
+  }
+
+  public static matchesSearch(status: TaskStatusEnum | undefined, matchText: string): boolean {
+    if (!status) {
+      return false;
+    }
+
+    const searchText = matchText.toLowerCase();
+
+    return (
+      (TaskStatus.STATUS_LABELS.get(status)?.toLowerCase().indexOf(searchText) ?? -1) >= 0 ||
+      status.replace(new RegExp('_', 'g'), ' ').indexOf(searchText) >= 0
+    );
   }
 
   public static statusClass(status: TaskStatusEnum | undefined): string {
