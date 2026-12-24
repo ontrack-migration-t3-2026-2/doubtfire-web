@@ -76,6 +76,10 @@
                 {
                   "replace": "src/app/config/constants/hostUrl.ts",
                   "with": "src/app/config/constants/hostUrl.prod.ts"
+                },
+                {
+                  "replace": "src/app/demo/demo-tools.module.ts",
+                  "with": "src/app/demo/demo-tools.module.prod.ts"
                 }
               ],
               "optimization": true,
