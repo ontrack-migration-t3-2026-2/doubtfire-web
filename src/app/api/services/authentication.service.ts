@@ -19,13 +19,13 @@ import {User, UserService} from 'src/app/api/models/doubtfire-model';
 import {NotificationService} from 'src/app/api/services/notification.service';
 import {PushNotificationService} from 'src/app/api/services/push-notification.service';
 import {AppInjector} from 'src/app/app-injector';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import {AlertService} from 'src/app/common/services/alert.service';
 import {ThemeService} from 'src/app/common/theme/theme.service';
 import {
   type AuthenticatedSettingsResponseFormat,
   DoubtfireConstants,
 } from 'src/app/config/constants/doubtfire-constants';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
 import {GlobalStateService, ViewType} from 'src/app/projects/states/index/global-state.service';
 import {buildAuthCallbackFragment} from 'src/app/security/auth-callback';
 import {AuthReturnUrlService} from 'src/app/security/auth-return-url.service';
@@ -88,7 +88,7 @@ export class AuthenticationService {
     private alertService: AlertService,
     private angularRouter: Router,
     private doubtfireConstants: DoubtfireConstants,
-    private demoMode: DemoModeStore,
+    private demoMode: DemoModeState,
     private authReturnUrl: AuthReturnUrlService,
     private themeService: ThemeService,
   ) {

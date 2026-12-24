@@ -4,7 +4,6 @@ import {MatSlideToggleChange} from '@angular/material/slide-toggle';
 import {PeerProgressIndicator} from 'src/app/api/models/peer-progress-indicator';
 import {TaskStatus, TaskStatusEnum} from 'src/app/api/models/task-status';
 import {TeamsMeetingDraft} from '../../unit-hub/teams-meeting-draft';
-import {unitHubDemo} from '../../unit-hub/unit-hub-demo.fixtures';
 import {DemoMeetingLinksStore} from '../demo-meeting-links.store';
 import {DemoModeStore} from '../demo-mode.store';
 import {DEMO_RELOAD} from '../demo-reload.token';
@@ -16,6 +15,7 @@ import {
   SUPPRESSED_STATE,
 } from '../fixtures/peer-progress-demo.fixtures';
 import {DEMO_PUSH_PREVIEW} from '../fixtures/push-preview.fixture';
+import {unitHubDemo} from '../fixtures/unit-hub-demo.fixtures';
 
 type PpiPreviewKind = 'full' | 'rounded-90' | 'rounded-110' | 'insufficient' | 'details-protected';
 

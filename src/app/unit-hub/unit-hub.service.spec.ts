@@ -4,8 +4,9 @@ import {HttpTestingController, provideHttpClientTesting} from '@angular/common/h
 import {TestBed} from '@angular/core/testing';
 import API_URL from 'src/app/config/constants/apiUrl';
 import {DEMO_TOOLS_AVAILABLE, DemoModeStore} from 'src/app/demo/demo-mode.store';
+import {DEMO_TOOLS_PROVIDERS} from 'src/app/demo/demo-tools.providers';
+import {unitHubDemo} from 'src/app/demo/fixtures/unit-hub-demo.fixtures';
 import {DemoMeetingLinksStore} from '../demo/demo-meeting-links.store';
-import {unitHubDemo} from './unit-hub-demo.fixtures';
 import {AnnouncementInput, SessionInput, UnitHubFeed} from './unit-hub.models';
 import {UnitHubService, scopeHubFeed} from './unit-hub.service';
 
@@ -29,6 +30,7 @@ describe('Unit Hub API and demo isolation', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         {provide: DEMO_TOOLS_AVAILABLE, useValue: true},
+        ...DEMO_TOOLS_PROVIDERS,
       ],
     });
     service = TestBed.inject(UnitHubService);
@@ -142,6 +144,7 @@ describe('Unit Hub API and demo isolation', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         {provide: DEMO_TOOLS_AVAILABLE, useValue: false},
+        ...DEMO_TOOLS_PROVIDERS,
       ],
     });
     demo = TestBed.inject(DemoModeStore);

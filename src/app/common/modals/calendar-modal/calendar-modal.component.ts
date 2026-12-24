@@ -9,8 +9,8 @@ import {
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {Project, ProjectService, Webcal, WebcalService} from 'src/app/api/models/doubtfire-model';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import {DoubtfireConstants} from 'src/app/config/constants/doubtfire-constants';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
 import {FileDownloaderService} from '../../file-downloader/file-downloader.service';
 import {AlertService} from '../../services/alert.service';
 import {ConfirmationModalService} from '../confirmation-modal/confirmation-modal.service';
@@ -46,7 +46,7 @@ export class CalendarModalComponent implements OnInit, AfterViewInit {
     @Inject(MAT_DIALOG_DATA) public data: object,
     private confirmationModal: ConfirmationModalService,
     private fileDownloader: FileDownloaderService,
-    readonly demoMode: DemoModeStore,
+    readonly demoMode: DemoModeState,
   ) {}
 
   ngOnInit() {

@@ -11,7 +11,8 @@ import {By} from '@angular/platform-browser';
 import {Subject, of} from 'rxjs';
 import {Project, ProjectService, Webcal, WebcalService} from 'src/app/api/models/doubtfire-model';
 import {DoubtfireConstants} from 'src/app/config/constants/doubtfire-constants';
-import {DEMO_TOOLS_AVAILABLE} from 'src/app/demo/demo-mode.store';
+import {DEMO_TOOLS_AVAILABLE, DemoModeStore} from 'src/app/demo/demo-mode.store';
+import {DEMO_TOOLS_PROVIDERS} from 'src/app/demo/demo-tools.providers';
 import {FileDownloaderService} from '../../file-downloader/file-downloader.service';
 import {AlertService} from '../../services/alert.service';
 import {ConfirmationModalService} from '../confirmation-modal/confirmation-modal.service';
@@ -31,6 +32,7 @@ describe('CalendarModalComponent', () => {
       declarations: [CalendarModalComponent],
       providers: [
         {provide: DEMO_TOOLS_AVAILABLE, useValue: true},
+        ...DEMO_TOOLS_PROVIDERS,
         {provide: WebcalService, useValue: emptyProvider},
         {provide: DoubtfireConstants, useValue: {API_URL: 'https://doubtfire.test/api'}},
         {provide: AlertService, useValue: emptyProvider},
@@ -121,7 +123,7 @@ describe('CalendarModalComponent', () => {
     internals.loadWebcal(
       Object.assign(new Webcal(), {enabled: true, guid: 'saved-guid', unitExclusions: []}),
     );
-    component.demoMode.setEnabled(true);
+    TestBed.inject(DemoModeStore).setEnabled(true);
     component.webcal.includeLearningSessions = true;
     component.toggleIncludeLearningSessions();
     expect(update).not.toHaveBeenCalled();

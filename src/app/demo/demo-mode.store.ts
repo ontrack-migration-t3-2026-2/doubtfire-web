@@ -1,6 +1,7 @@
 import {environment} from 'src/environments/environment';
 import {Inject, Injectable, InjectionToken} from '@angular/core';
 import {BehaviorSubject, Observable, distinctUntilChanged} from 'rxjs';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 
 export const DEMO_MODE_STORAGE_KEY = 'ontrack_demo_mode_enabled';
 export const DEMO_MEETING_LINKS_KEY = 'ontrack_demo_meeting_links';
@@ -14,7 +15,7 @@ export const DEMO_TOOLS_AVAILABLE: InjectionToken<boolean> = new InjectionToken(
 );
 
 @Injectable({providedIn: 'root'})
-export class DemoModeStore {
+export class DemoModeStore implements DemoModeState {
   private readonly enabledSubject: BehaviorSubject<boolean>;
 
   readonly enabled$: Observable<boolean>;

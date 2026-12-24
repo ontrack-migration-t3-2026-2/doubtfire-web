@@ -12,9 +12,9 @@ import {Project} from 'src/app/api/models/project';
 import {PeerProgressIndicatorService} from 'src/app/api/services/peer-progress-indicator.service';
 import {ProjectService} from 'src/app/api/services/project.service';
 import {UserService} from 'src/app/api/services/user.service';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import {AlertService} from 'src/app/common/services/alert.service';
 import {GradeService} from 'src/app/common/services/grade.service';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
 import {ProgressDashboardComponent} from './progress-dashboard.component';
 
 describe('ProgressDashboardComponent', () => {
@@ -62,7 +62,7 @@ describe('ProgressDashboardComponent', () => {
           provide: PeerProgressIndicatorService,
           useValue: {getDemoUnitSummary: vi.fn().mockReturnValue(of(null))},
         },
-        {provide: DemoModeStore, useValue: {enabled: true}},
+        {provide: DemoModeState, useValue: {enabled: true}},
         {provide: ProjectService, useValue: {update: projectServiceUpdate}},
         {provide: AlertService, useValue: {success: alertSuccess, error: alertError}},
         {provide: UserService, useValue: {currentUser: {id: 25}}},
@@ -192,7 +192,7 @@ describe('ProgressDashboardComponent route reuse', () => {
       {} as ProjectService,
       {} as AlertService,
       {} as UserService,
-      {enabled: true} as DemoModeStore,
+      {enabled: true} as DemoModeState,
     );
     const firstProject = {
       id: 2,

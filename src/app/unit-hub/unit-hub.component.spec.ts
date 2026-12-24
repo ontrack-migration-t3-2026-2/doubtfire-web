@@ -8,7 +8,8 @@ import {routes} from 'src/app/app.routes';
 import {roleWhitelistGuard} from 'src/app/common/guards/role-whitelist.guard';
 import {CalendarModalService} from 'src/app/common/modals/calendar-modal/calendar-modal.service';
 import {DEMO_TOOLS_AVAILABLE, DemoModeStore} from 'src/app/demo/demo-mode.store';
-import {unitHubDemo} from './unit-hub-demo.fixtures';
+import {DEMO_TOOLS_PROVIDERS} from 'src/app/demo/demo-tools.providers';
+import {unitHubDemo} from 'src/app/demo/fixtures/unit-hub-demo.fixtures';
 import {UnitHubDetailsComponent} from './unit-hub-details.component';
 import {UnitHubComponent} from './unit-hub.component';
 import {UnitHubService, scopeHubFeed} from './unit-hub.service';
@@ -43,6 +44,7 @@ describe('Unit Hub route, forms and rendered content', () => {
         {provide: UnitHubService, useValue: service},
         {provide: CalendarModalService, useValue: calendars},
         {provide: DEMO_TOOLS_AVAILABLE, useValue: true},
+        ...DEMO_TOOLS_PROVIDERS,
       ],
     });
     demo = TestBed.inject(DemoModeStore);

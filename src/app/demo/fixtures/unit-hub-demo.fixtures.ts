@@ -1,5 +1,5 @@
-import {DemoMeetingLinks, safeDemoMeetingUrl} from '../demo/demo-meeting-links.store';
-import {UnitHubFeed} from './unit-hub.models';
+import {UnitHubFeed} from 'src/app/unit-hub/unit-hub.models';
+import {DemoMeetingLinks, safeDemoMeetingUrl} from '../demo-meeting-links.store';
 
 /** Synthetic content only. SIT102 deliberately exists in the raw fixture as an isolation test. */
 export function unitHubDemo(now = new Date(), links?: DemoMeetingLinks): UnitHubFeed {

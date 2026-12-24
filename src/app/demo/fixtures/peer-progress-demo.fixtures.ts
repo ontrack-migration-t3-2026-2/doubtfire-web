@@ -1,6 +1,7 @@
 import {PeerProgressState} from 'src/app/api/models/peer-progress';
 import {PeerProgressIndicator} from 'src/app/api/models/peer-progress-indicator';
 import {PeerProgressUnitSummary} from 'src/app/api/models/peer-progress-unit-summary';
+import {DemoPeerProgressState} from 'src/app/common/demo-mode/demo-data';
 
 export const DEMO_STATUS_DISTRIBUTION: PeerProgressIndicator['statusDistribution'] = [
   {status: 'not_started', percentage: 20},
@@ -20,13 +21,7 @@ export const DEMO_STATUS_DISTRIBUTION: PeerProgressIndicator['statusDistribution
   {status: 'rediscuss', percentage: 0},
 ];
 
-export type DemoPeerProgressState =
-  | 'normal'
-  | 'zero'
-  | 'suppressed'
-  | 'unavailable'
-  | 'stale'
-  | 'disabled';
+export type {DemoPeerProgressState} from 'src/app/common/demo-mode/demo-data';
 
 const currentTimestamp = (): string => new Date().toISOString();
 

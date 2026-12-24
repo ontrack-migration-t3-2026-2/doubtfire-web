@@ -16,8 +16,8 @@ import {AuthenticationService, Unit} from 'src/app/api/models/doubtfire-model';
 import {NotificationService} from 'src/app/api/services/notification.service';
 import {SidekiqJobService} from 'src/app/api/services/sidekiq-job.service';
 import {UserService} from 'src/app/api/services/user.service';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import {DoubtfireConstants} from 'src/app/config/constants/doubtfire-constants';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
 import {GlobalStateService} from 'src/app/projects/states/index/global-state.service';
 import {CheckForUpdateService} from 'src/app/sessions/service-worker-updater/check-for-update.service';
 import {StudentOnboardingService} from 'src/app/student-onboarding/student-onboarding.service';
@@ -203,7 +203,7 @@ describe('HeaderComponent', () => {
             provide: NotificationService,
             useValue: {unreadCount$: of(0), refreshUnreadCount: vi.fn(() => of(0))},
           },
-          {provide: DemoModeStore, useValue: {available: false}},
+          {provide: DemoModeState, useValue: {available: false}},
           {
             provide: DoubtfireConstants,
             useValue: {

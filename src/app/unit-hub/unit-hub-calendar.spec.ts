@@ -1,4 +1,5 @@
 import {describe, expect, it} from 'vitest';
+import {unitHubDemo} from 'src/app/demo/fixtures/unit-hub-demo.fixtures';
 import {
   dateTimeInZone,
   dateTimeToIso,
@@ -6,7 +7,6 @@ import {
   safeHttpsUrl,
   sessionIcs,
 } from './unit-hub-calendar';
-import {unitHubDemo} from './unit-hub-demo.fixtures';
 
 const session = {
   ...unitHubDemo().sessions[0],

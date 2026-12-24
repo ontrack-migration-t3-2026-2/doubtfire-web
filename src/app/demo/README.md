@@ -1,7 +1,7 @@
 # Centralised local demo mode
 
 This folder owns the controls and shared state for the combined local walkthrough. Unit Hub's
-sample content is in `src/app/unit-hub/unit-hub-demo.fixtures.ts`. Demo tools are available only when
+sample content is in `src/app/demo/fixtures/unit-hub-demo.fixtures.ts`. Demo tools are available only when
 `environment.enableDemoTools` is true and
 `environment.production` is false. They start off and persist only for the current browser tab.
 
