@@ -10,8 +10,7 @@ import {SubmissionFilesDownloadComponent} from './common/submission-files-downlo
 import {SuccessCloseComponent} from './common/success-close/success-close.component';
 import {courseFlowDirtyGuard} from './courseflow/coursemap/course-flow-dirty.guard';
 import {CrossDashboardComponent} from './dashboard/f-cross-dashboard.component';
-import {DemoControlsComponent} from './demo/demo-controls/demo-controls.component';
-import {demoToolsGuard} from './demo/demo-tools.guard';
+import {demoToolsMatchGuard} from './demo/demo-tools.guard';
 import {TimeoutComponent} from './errors/states/timeout/timeout.component';
 import {UnauthorisedComponent} from './errors/states/unauthorised/unauthorised.component';
 import {AcceptEulaComponent} from './eula/accept-eula/accept-eula.component';
@@ -96,8 +95,9 @@ export const routes: Routes = [
   },
   {
     path: 'demo-controls',
-    component: DemoControlsComponent,
-    canActivate: [demoToolsGuard],
+    canMatch: [demoToolsMatchGuard],
+    loadChildren: () =>
+      import('./demo/demo-controls/demo-controls.module').then((m) => m.DemoControlsModule),
     data: {pageTitle: 'Demo controls'},
   },
   {path: 'eula', component: AcceptEulaComponent},

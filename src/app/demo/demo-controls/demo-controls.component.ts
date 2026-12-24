@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, Inject, InjectionToken} from '@angular/core';
+import {ChangeDetectionStrategy, Component, Inject} from '@angular/core';
 import {FormControl, FormGroup} from '@angular/forms';
 import {MatSlideToggleChange} from '@angular/material/slide-toggle';
 import {PeerProgressIndicator} from 'src/app/api/models/peer-progress-indicator';
@@ -7,6 +7,7 @@ import {TeamsMeetingDraft} from '../../unit-hub/teams-meeting-draft';
 import {unitHubDemo} from '../../unit-hub/unit-hub-demo.fixtures';
 import {DemoMeetingLinksStore} from '../demo-meeting-links.store';
 import {DemoModeStore} from '../demo-mode.store';
+import {DEMO_RELOAD} from '../demo-reload.token';
 import {
   DETAIL_PROTECTED_STATE,
   NORMAL_STATE,
@@ -25,10 +26,7 @@ interface PpiPreviewSegment {
   percentage: number;
 }
 
-export const DEMO_RELOAD: InjectionToken<() => void> = new InjectionToken('DEMO_RELOAD', {
-  providedIn: 'root',
-  factory: () => () => globalThis.location?.reload(),
-});
+export {DEMO_RELOAD};
 
 @Component({
   selector: 'f-demo-controls',

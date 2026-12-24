@@ -7,8 +7,8 @@ import {NoopAnimationsModule} from '@angular/platform-browser/animations';
 import {provideRouter} from '@angular/router';
 import {SwPush} from '@angular/service-worker';
 import {DemoModeStore} from '../demo-mode.store';
-import {DemoToolsModule} from '../demo-tools.module';
 import {DEMO_RELOAD, DemoControlsComponent} from './demo-controls.component';
+import {DemoControlsModule} from './demo-controls.module';
 
 describe('DemoControlsComponent', () => {
   let fixture: ComponentFixture<DemoControlsComponent>;
@@ -35,7 +35,7 @@ describe('DemoControlsComponent', () => {
     });
 
     await TestBed.configureTestingModule({
-      imports: [DemoToolsModule, NoopAnimationsModule],
+      imports: [DemoControlsModule, NoopAnimationsModule],
       providers: [
         {provide: DemoModeStore, useValue: demoMode},
         {provide: DEMO_RELOAD, useValue: reload},
