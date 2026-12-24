@@ -1,7 +1,7 @@
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 import {TestBed} from '@angular/core/testing';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
-import {unitHubDemo} from './unit-hub-demo.fixtures';
+import {unitHubDemo} from 'src/app/demo/fixtures/unit-hub-demo.fixtures';
 import {UnitHubDetailsComponent, UnitHubDetailsData} from './unit-hub-details.component';
 
 const session = () => unitHubDemo(new Date('2026-09-14T06:00:00Z')).sessions[0];

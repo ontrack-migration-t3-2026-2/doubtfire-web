@@ -3,8 +3,10 @@ import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/commo
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
 import {TestBed} from '@angular/core/testing';
 import {PeerProgressIndicator} from 'src/app/api/models/peer-progress-indicator';
+import {DemoData} from 'src/app/common/demo-mode/demo-data';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import API_URL from 'src/app/config/constants/apiUrl';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
+import {FixtureDemoData} from 'src/app/demo/fixture-demo-data';
 import {
   DEMO_STATUS_DISTRIBUTION,
   DISABLED_STATE,
@@ -23,7 +25,8 @@ describe('PeerProgressIndicatorService', () => {
     TestBed.configureTestingModule({
       providers: [
         PeerProgressIndicatorService,
-        {provide: DemoModeStore, useValue: demoMode},
+        {provide: DemoModeState, useValue: demoMode},
+        {provide: DemoData, useClass: FixtureDemoData},
         provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting(),
       ],

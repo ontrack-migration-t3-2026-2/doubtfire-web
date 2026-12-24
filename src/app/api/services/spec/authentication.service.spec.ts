@@ -7,10 +7,10 @@ import {Router} from '@angular/router';
 import {Subject, of, throwError} from 'rxjs';
 import {User, UserService} from 'src/app/api/models/doubtfire-model';
 import {AppInjector, setAppInjector} from 'src/app/app-injector';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import {AlertService} from 'src/app/common/services/alert.service';
 import {ThemeService} from 'src/app/common/theme/theme.service';
 import {DoubtfireConstants} from 'src/app/config/constants/doubtfire-constants';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
 import {GlobalStateService} from 'src/app/projects/states/index/global-state.service';
 import {AuthReturnUrlService} from 'src/app/security/auth-return-url.service';
 import {AuthenticationService} from '../authentication.service';
@@ -148,7 +148,7 @@ describe('AuthenticationService', () => {
         {provide: Router, useValue: router},
         {provide: AlertService, useValue: {error: vi.fn()}},
         {provide: DoubtfireConstants, useValue: constants},
-        {provide: DemoModeStore, useValue: demoMode},
+        {provide: DemoModeState, useValue: demoMode},
         {provide: AuthReturnUrlService, useValue: authReturnUrl},
         {provide: ThemeService, useValue: themeService},
         provideHttpClient(withXhr(), withInterceptorsFromDi()),

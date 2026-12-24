@@ -6,8 +6,8 @@ import {MatDialog, MatDialogModule, MatDialogRef} from '@angular/material/dialog
 import {MatIconModule} from '@angular/material/icon';
 import {ActivatedRoute, NavigationStart, Router, RouterLink} from '@angular/router';
 import {Subscription, combineLatest, forkJoin} from 'rxjs';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import {CalendarModalService} from 'src/app/common/modals/calendar-modal/calendar-modal.service';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
 import {StudyEssentialsComponent} from '../study-essentials/study-essentials.component';
 import {TeamsMeetingComposerComponent} from './teams-meeting-composer.component';
 import {TeamsMeetingDraft} from './teams-meeting-draft';
@@ -80,7 +80,7 @@ export class UnitHubComponent implements OnInit, OnDestroy {
 
   constructor(
     private service: UnitHubService,
-    readonly demo: DemoModeStore,
+    readonly demo: DemoModeState,
     private calendars: CalendarModalService,
     private route: ActivatedRoute,
     private router: Router,

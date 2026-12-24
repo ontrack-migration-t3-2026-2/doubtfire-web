@@ -1,9 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Observable, of} from 'rxjs';
-import {
-  DEMO_PEER_MEDIAN_STATE,
-  DEMO_WEEKLY_REMAINING,
-} from 'src/app/demo/fixtures/peer-progress-demo.fixtures';
+import {DemoData} from 'src/app/common/demo-mode/demo-data';
 import {PeerMedianPoint, PeerProgressResponse} from '../models/peer-progress';
 import {Project} from '../models/project';
 import {MappingFunctions} from './mapping-fn';
@@ -12,6 +9,8 @@ import {MappingFunctions} from './mapping-fn';
   providedIn: 'root',
 })
 export class PeerProgressService {
+  constructor(private demoData: DemoData) {}
+
   /**
    * Temporary proof-of-concept state.
    *
@@ -23,13 +22,13 @@ export class PeerProgressService {
     project: Project,
     targetGrade: number = project.targetGrade,
   ): Observable<PeerProgressResponse> {
-    const state = DEMO_PEER_MEDIAN_STATE;
+    const {state, weeklyRemaining} = this.demoData.peerMedianProfile();
 
     return of({
       project_id: project.id,
       target_grade: targetGrade,
       state,
-      median_burndown: state === 'ready' ? this.sampleProfile(project, DEMO_WEEKLY_REMAINING) : [],
+      median_burndown: state === 'ready' ? this.sampleProfile(project, weeklyRemaining) : [],
     });
   }
 

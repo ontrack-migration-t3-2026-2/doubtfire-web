@@ -1,13 +1,9 @@
 import {HttpClient} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 import {Observable, map, of} from 'rxjs';
+import {DemoData, DemoPeerProgressState} from 'src/app/common/demo-mode/demo-data';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import API_URL from 'src/app/config/constants/apiUrl';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
-import {
-  DemoPeerProgressState,
-  createDemoUnitSummary,
-  createMaskedPeerProgressIndicator,
-} from 'src/app/demo/fixtures/peer-progress-demo.fixtures';
 import {
   PeerProgressDistributionUnavailableReason,
   PeerProgressIndicator,
@@ -58,12 +54,13 @@ export class PeerProgressIndicatorService {
 
   constructor(
     private httpClient: HttpClient,
-    private demoMode: DemoModeStore,
+    private demoMode: DemoModeState,
+    private demoData: DemoData,
   ) {}
 
   getIndicator(projectId: number, taskDefinitionId: number): Observable<PeerProgressIndicator> {
     if (this.demoMode.shouldMaskApiData) {
-      return of(createMaskedPeerProgressIndicator(taskDefinitionId));
+      return of(this.demoData.maskedPeerProgressIndicator(taskDefinitionId));
     }
 
     const url = `${API_URL}/projects/${projectId}/task_def_id/${taskDefinitionId}/peer_progress`;
@@ -183,6 +180,6 @@ export class PeerProgressIndicatorService {
     studentPercentage: number | null,
     state: DemoPeerProgressState,
   ): Observable<PeerProgressUnitSummary> {
-    return of(createDemoUnitSummary(unitId, targetGrade, studentPercentage, state));
+    return this.demoData.peerProgressUnitSummary(unitId, targetGrade, studentPercentage, state);
   }
 }

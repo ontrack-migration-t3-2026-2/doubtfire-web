@@ -1,31 +1,25 @@
 import {CommonModule} from '@angular/common';
 import {HTTP_INTERCEPTORS} from '@angular/common/http';
 import {NgModule} from '@angular/core';
-import {ReactiveFormsModule} from '@angular/forms';
 import {MatButtonModule} from '@angular/material/button';
-import {MatCardModule} from '@angular/material/card';
 import {MatIconModule} from '@angular/material/icon';
-import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import {RouterModule} from '@angular/router';
-import {TeamsMeetingComposerComponent} from '../unit-hub/teams-meeting-composer.component';
-import {DemoControlsComponent} from './demo-controls/demo-controls.component';
 import {DemoDataMaskInterceptor} from './demo-data-mask.interceptor';
 import {DemoModeBannerComponent} from './demo-mode-banner/demo-mode-banner.component';
+import {DEMO_TOOLS_PROVIDERS} from './demo-tools.providers';
 
+/**
+ * Demo tooling that the whole app needs: the demo mode banner, the data
+ * masking interceptor, and the real demo mode state and fixtures behind the
+ * core DemoModeState and DemoData contracts. The demo controls page is lazy loaded separately
+ * (see DemoControlsModule).
+ */
 @NgModule({
-  declarations: [DemoControlsComponent, DemoModeBannerComponent],
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    TeamsMeetingComposerComponent,
-    RouterModule,
-    MatButtonModule,
-    MatCardModule,
-    MatIconModule,
-    MatSlideToggleModule,
-  ],
+  declarations: [DemoModeBannerComponent],
+  imports: [CommonModule, RouterModule, MatButtonModule, MatIconModule],
   exports: [DemoModeBannerComponent],
   providers: [
+    ...DEMO_TOOLS_PROVIDERS,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: DemoDataMaskInterceptor,

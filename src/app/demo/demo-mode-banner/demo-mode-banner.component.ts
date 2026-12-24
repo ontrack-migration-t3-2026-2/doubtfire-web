@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy, Component, Inject} from '@angular/core';
-import {DEMO_RELOAD} from '../demo-controls/demo-controls.component';
 import {DemoModeStore} from '../demo-mode.store';
+import {DEMO_RELOAD} from '../demo-reload.token';
 
 @Component({
   selector: 'f-demo-mode-banner',

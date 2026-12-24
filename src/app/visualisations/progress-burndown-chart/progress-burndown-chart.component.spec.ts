@@ -7,7 +7,7 @@ import {
   PeerProgressState,
   Project,
 } from 'src/app/api/models/doubtfire-model';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import {ProgressBurndownChartComponent} from './progress-burndown-chart.component';
 
 describe('ProgressBurndownChartComponent peer comparison', () => {
@@ -97,7 +97,7 @@ describe('ProgressBurndownChartComponent peer comparison', () => {
       {
         getCohortMedian,
       } as unknown as PeerProgressService,
-      {enabled: demoEnabled} as DemoModeStore,
+      {enabled: demoEnabled} as DemoModeState,
       'en-US',
     );
 

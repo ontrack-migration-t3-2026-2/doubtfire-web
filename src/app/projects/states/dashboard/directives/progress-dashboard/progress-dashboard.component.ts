@@ -17,10 +17,10 @@ import {Project} from 'src/app/api/models/project';
 import {PeerProgressIndicatorService} from 'src/app/api/services/peer-progress-indicator.service';
 import {ProjectService} from 'src/app/api/services/project.service';
 import {UserService} from 'src/app/api/services/user.service';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import {AlertService} from 'src/app/common/services/alert.service';
 import {GradeService} from 'src/app/common/services/grade.service';
 import {calculateCompletionPercentage} from 'src/app/common/services/ppi-progress-calculation.service';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
 
 @Component({
   selector: 'f-progress-dashboard',
@@ -56,7 +56,7 @@ export class ProgressDashboardComponent implements OnChanges, OnInit {
     private projectService: ProjectService,
     private alertService: AlertService,
     private userService: UserService,
-    readonly demoMode: DemoModeStore,
+    readonly demoMode: DemoModeState,
   ) {}
 
   ngOnInit(): void {

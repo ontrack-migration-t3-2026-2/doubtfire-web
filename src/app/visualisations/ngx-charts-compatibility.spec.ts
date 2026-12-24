@@ -4,8 +4,8 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {provideNoopAnimations} from '@angular/platform-browser/animations';
 import {PeerProgressService, Project} from 'src/app/api/models/doubtfire-model';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import {ProjectProgressGaugeComponent} from 'src/app/common/project-progress/project-progress-gauge.component';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
 import {ProgressBurndownChartComponent} from './progress-burndown-chart/progress-burndown-chart.component';
 import {TaskStatusPieChartComponent} from './task-status-pie-chart/task-status-pie-chart.component';
 
@@ -21,7 +21,7 @@ describe('Existing charts on Angular 22', () => {
       providers: [
         provideNoopAnimations(),
         {provide: PeerProgressService, useValue: {}},
-        {provide: DemoModeStore, useValue: {enabled: false}},
+        {provide: DemoModeState, useValue: {enabled: false}},
       ],
     }),
   );

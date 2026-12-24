@@ -1,11 +1,10 @@
 import {HttpClient} from '@angular/common/http';
 import {Injectable} from '@angular/core';
-import {Observable, defer, map, of, skip, takeUntil, throwError} from 'rxjs';
+import {Observable, defer, map, skip, takeUntil, throwError} from 'rxjs';
+import {DemoData} from 'src/app/common/demo-mode/demo-data';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 import API_URL from 'src/app/config/constants/apiUrl';
-import {DemoMeetingLinksStore} from 'src/app/demo/demo-meeting-links.store';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
 import {safeHttpsUrl} from './unit-hub-calendar';
-import {unitHubDemo} from './unit-hub-demo.fixtures';
 import {
   AnnouncementInput,
   LearningSession,
@@ -48,14 +47,14 @@ export function scopeHubFeed(feed: UnitHubFeed): UnitHubFeed {
 export class UnitHubService {
   constructor(
     private http: HttpClient,
-    private demo: DemoModeStore,
-    private demoLinks: DemoMeetingLinksStore,
+    private demo: DemoModeState,
+    private demoData: DemoData,
   ) {}
 
   feed(): Observable<UnitHubFeed> {
     return defer(() =>
       this.demo.enabled
-        ? of(unitHubDemo(new Date(), this.demoLinks.links))
+        ? this.demoData.unitHubFeed(new Date())
         : this.http.get<UnitHubFeed>(`${API_URL}/unit_hub`),
     ).pipe(map(scopeHubFeed), takeUntil(this.modeChanged()));
   }

@@ -23,7 +23,7 @@ import {
   Unit,
 } from 'src/app/api/models/doubtfire-model';
 import {ChartBaseComponent} from 'src/app/common/chart-base/chart-base-component/chart-base-component.component';
-import {DemoModeStore} from 'src/app/demo/demo-mode.store';
+import {DemoModeState} from 'src/app/common/demo-mode/demo-mode-state';
 
 interface BurndownPoint {
   name: string;
@@ -96,7 +96,7 @@ export class ProgressBurndownChartComponent
   constructor(
     public viewContainerRef: ViewContainerRef,
     private peerProgressService: PeerProgressService,
-    readonly demoMode: DemoModeStore,
+    readonly demoMode: DemoModeState,
     @Inject(LOCALE_ID) private locale: string,
   ) {
     super(viewContainerRef);
