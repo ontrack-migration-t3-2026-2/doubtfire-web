@@ -9,7 +9,7 @@ import {ChangeDetectionStrategy, Component, NgModule} from '@angular/core';
  */
 @Component({
   selector: 'f-demo-mode-banner',
-  template: '',
+  templateUrl: './demo-mode-banner/demo-mode-banner.prod.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
 })
